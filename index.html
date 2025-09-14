@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Gateway Personal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --navy: #0a2540;
+            --light-navy: #1a365d;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --gray: #e2e8f0;
+            --dark-gray: #718096;
+            --success: #48bb78;
+            --focus-glow: rgba(66, 153, 225, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--light-gray) 0%, var(--gray) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--navy);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: var(--navy);
+            color: var(--white);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+
+        .secure {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .secure i {
+            margin-right: 8px;
+            color: #48bb78;
+        }
+
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .payment-form {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+            background: var(--white);
+        }
+
+        .payment-summary {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+            background: var(--light-gray);
+            border-left: 1px solid var(--gray);
+        }
+
+        h2 {
+            font-size: 22px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--navy);
+            border-radius: 3px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px var(--focus-glow);
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .row .form-group {
+            flex: 1;
+        }
+
+        .btn {
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(10, 37, 64, 0.2);
+        }
+
+        .btn:hover {
+            background: var(--light-navy);
+            box-shadow: 0 6px 12px rgba(10, 37, 64, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .payment-options {
+            margin-top: 30px;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .payment-method {
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            padding: 15px;
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method:hover {
+            border-color: var(--navy);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .payment-method.active {
+            border-color: var(--navy);
+            background: rgba(10, 37, 64, 0.05);
+        }
+
+        .payment-method i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--navy);
+        }
+
+        .payment-method span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .summary-item .label {
+            color: var(--dark-gray);
+        }
+
+        .summary-item .value {
+            font-weight: 600;
+        }
+
+        .total {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--gray);
+            font-size: 18px;
+        }
+
+        .total .value {
+            color: var(--navy);
+            font-size: 20px;
+        }
+
+        .qris-container {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .qris-code {
+            width: 180px;
+            height: 180px;
+            background: var(--white);
+            margin: 0 auto 15px;
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            color: var(--dark-gray);
+        }
+
+        .success-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            transform: translateX(150%);
+            transition: transform 0.5s ease;
+            z-index: 1000;
+        }
+
+        .success-notification.active {
+            transform: translateX(0);
+        }
+
+        .success-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            color: var(--white);
+            font-size: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .payment-summary {
+                border-left: none;
+                border-top: 1px solid var(--gray);
+            }
+            
+            .row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-wallet"></i>
+                <span>PayPersonal</span>
+            </div>
+            <div class="secure">
+                <i class="fas fa-lock"></i>
+                <span>Transaksi 100% Aman dan Terenkripsi</span>
+            </div>
+        </header>
+        
+        <div class="content">
+            <div class="payment-form">
+                <h2>Informasi Pembayaran</h2>
+                
+                <div class="form-group">
+                    <label for="name">Nama Lengkap</label>
+                    <input type="text" id="name" placeholder="Masukkan nama lengkap">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Alamat Email</label>
+                    <input type="email" id="email" placeholder="nama@contoh.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="card">Nomor Kartu</label>
+                    <input type="text" id="card" placeholder="1234 5678 9012 3456">
+                </div>
+                
+                <div class="row">
+                    <div class="form-group">
+                        <label for="expiry">Tanggal Kedaluwarsa</label>
+                        <input type="text" id="expiry" placeholder="MM/YY">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" placeholder="123">
+                    </div>
+                </div>
+                
+                <div class="payment-options">
+                    <h2>Metode Pembayaran</h2>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-method active">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Kartu Kredit</span>
+                        </div>
+                        
+                        <div class="payment-method">
+                            <i class="fas fa-qrcode"></i>
+                            <span>QRIS</span>
+                        </div>
+                        
+                        <div class="payment-method">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>E-Wallet</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn" id="pay-button">
+                    <i class="fas fa-lock"></i> Bayar Sekarang
+                </button>
+            </div>
+            
+            <div class="payment-summary">
+                <h2>Ringkasan Pembayaran</h2>
+                
+                <div class="summary-item">
+                    <span class="label">Produk</span>
+                    <span class="value">Layanan Premium</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="label">Durasi</span>
+                    <span class="value">1 Tahun</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="label">Subtotal</span>
+                    <span class="value">Rp 299.000</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="label">Pajak</span>
+                    <span class="value">Rp 0</span>
+                </div>
+                
+                <div class="summary-item total">
+                    <span class="label">Total</span>
+                    <span class="value">Rp 299.000</span>
+                </div>
+                
+                <div class="qris-container">
+                    <h3>Atau Bayar dengan QRIS</h3>
+                    <div class="qris-code">
+                        <span>Kode QRIS akan muncul di sini</span>
+                    </div>
+                    <p>Scan kode QR di atas menggunakan aplikasi pembayaran Anda</p>
+                </div>
+                
+                <div class="bank-details" style="margin-top: 30px;">
+                    <h3>Transfer Bank</h3>
+                    <div class="summary-item">
+                        <span class="label">DANA</span>
+                        <span class="value">085693023785 (MAR)</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">OVO</span>
+                        <span class="value">085693023785 (RAHASIA)</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">GOPAY</span>
+                        <span class="value">0856 (A/N)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="success-notification" id="success-notification">
+        <div class="success-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <div class="success-message">
+            <h3>Pembayaran Berhasil!</h3>
+            <p>Transaksi Anda telah diproses dengan sukses.</p>
+        </div>
+    </div>
+
+    <script>
+        // Animasi untuk tombol bayar
+        const payButton = document.getElementById('pay-button');
+        const successNotification = document.getElementById('success-notification');
+        
+        payButton.addEventListener('click', function() {
+            // Simulasi proses pembayaran
+            payButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+            payButton.disabled = true;
+            
+            setTimeout(function() {
+                // Tampilkan notifikasi sukses
+                successNotification.classList.add('active');
+                
+                // Reset tombol
+                payButton.innerHTML = '<i class="fas fa-lock"></i> Bayar Sekarang';
+                payButton.disabled = false;
+                
+                // Sembunyikan notifikasi setelah 5 detik
+                setTimeout(function() {
+                    successNotification.classList.remove('active');
+                }, 5000);
+            }, 2000);
+        });
+        
+        // Interaksi untuk metode pembayaran
+        const paymentMethods = document.querySelectorAll('.payment-method');
+        
+        paymentMethods.forEach(method => {
+            method.addEventListener('click', function() {
+                paymentMethods.forEach(m => m.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
